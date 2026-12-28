@@ -18,7 +18,9 @@ const extFile = path.join(root, 'src/hosting.js');
 if (fs.existsSync(extFile)) {
   const mark = 'boot();\n})();';
   if (html.split(mark).length !== 2) throw new Error('No se encontró el punto de inserción de src/hosting.js');
-  html = html.replace(mark, () => fs.readFileSync(extFile, 'utf8') + '\n' + mark);
+  const apFile = path.join(root, 'src/aplicar.js');
+  const ext = fs.readFileSync(extFile, 'utf8') + (fs.existsSync(apFile) ? '\n' + fs.readFileSync(apFile, 'utf8') : '');
+  html = html.replace(mark, () => ext + '\n' + mark);
 }
 
 const GAP = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
